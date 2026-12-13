@@ -2,6 +2,34 @@ import { useId, useState } from "react";
 import { HelpCircle, Radio } from "lucide-react";
 import type { OverviewResponse } from "../types";
 
+export function NeuralGuardLogo({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="2" y="2" width="28" height="28" rx="8" fill="var(--ng-btn-primary-bg)" />
+      <path
+        d="M16 6.2L24 9.6V15.5C24 20.4 20.6 24.4 16 25.8C11.4 24.4 8 20.4 8 15.5V9.6L16 6.2Z"
+        stroke="var(--ng-btn-primary-text)"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+        opacity="0.95"
+      />
+      <path
+        d="M10.5 16H13L14.8 12.6L17.2 19.4L19 16H21.5"
+        stroke="var(--ng-btn-primary-text)"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="16" cy="9.8" r="1" fill="var(--ng-btn-primary-text)" />
+    </svg>
+  );
+}
+
 export function StatusBadge({
   tone,
   label,

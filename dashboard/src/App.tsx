@@ -30,7 +30,7 @@ import type {
   TaskSummary,
   TelemetryEventRecord,
 } from "./types";
-import { ProvenanceBanner, StatusBadge } from "./components/UiPrimitives";
+import { NeuralGuardLogo, ProvenanceBanner, StatusBadge } from "./components/UiPrimitives";
 import { LandingPage } from "./pages/LandingPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { PerformancePage } from "./pages/PerformancePage";
@@ -289,9 +289,7 @@ export function App() {
             onClick={() => selectPage("landing")}
             className="flex items-center gap-2 rounded-lg text-left hover:opacity-85"
           >
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center">
-              <span className="h-2 w-2 rounded-full bg-[var(--ng-accent)]" aria-hidden="true" />
-            </span>
+            <NeuralGuardLogo className="h-5 w-5 shrink-0" />
             <span className="text-base font-medium tracking-tight text-[var(--ng-text)]">
               QNX NeuralGuard
             </span>

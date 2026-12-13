@@ -17,6 +17,7 @@ import {
   Sun,
 } from "lucide-react";
 import { api } from "../services/api";
+import { NeuralGuardLogo } from "../components/UiPrimitives";
 import type { OverviewResponse, PageId, TaskActivation, TaskSummary, TelemetryEventRecord } from "../types";
 
 type Tone = "ok" | "warning" | "critical" | "info" | "muted";
@@ -420,8 +421,8 @@ export function LandingPage({
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-6">
-          <div className="flex items-center gap-2 text-xs font-medium text-[var(--ng-secondary)]">
-            <span className="h-2 w-2 rounded-full bg-[var(--ng-accent)]" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 text-xs font-medium text-[var(--ng-secondary)]">
+            <NeuralGuardLogo className="h-6 w-6 shrink-0" />
             <span className="mono">RTOS · QNX 8.0</span>
           </div>
 
@@ -1147,8 +1148,8 @@ export function LandingPage({
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-4">
-              <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-[var(--ng-accent)]" aria-hidden="true" />
+              <div className="flex items-center gap-2.5">
+                <NeuralGuardLogo className="h-6 w-6 shrink-0" />
                 <span className="text-sm font-semibold tracking-tight text-[var(--ng-text)]">QNX NeuralGuard</span>
               </div>
               <p className="max-w-xs text-xs leading-relaxed text-[var(--ng-secondary)]">
