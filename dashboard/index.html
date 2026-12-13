@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-type="software">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="QNX NeuralGuard — deterministic real-time deadline monitoring, explainable statistical anomaly detection, and evidence-traceable diagnostics for QNX 8.0 embedded systems."
+    />
+    <meta property="og:title" content="QNX NeuralGuard — Real-Time Observability & Diagnostics" />
+    <meta
+      property="og:description"
+      content="See the failure before it happens. Deterministic RTOS telemetry, deadline observatory, and explainable diagnostics for QNX 8.0."
+    />
+    <script>
+      try {
+        var stored = localStorage.getItem("color-scheme");
+        if (stored === "light" || stored === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+        }
+      } catch (e) {}
+    </script>
+    <title>QNX NeuralGuard — Real-Time Observability &amp; Diagnostics</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

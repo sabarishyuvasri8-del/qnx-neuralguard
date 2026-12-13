@@ -1,0 +1,23 @@
+{
+  "c11_agent_core_host_measured": {
+    "iterations": 50000,
+    "total_elapsed_ns": 40448000,
+    "p50_ns": 1000,
+    "p95_ns": 1000,
+    "p99_ns": 1000,
+    "max_ns": 16000,
+    "recorder_bytes": 1048616,
+    "tracker_bytes": 88,
+    "ring_capacity": 256
+  },
+  "host_collector_sqlite_measured": {
+    "frames": 2000,
+    "total_seconds": 9.7979,
+    "throughput_events_per_sec": 204.1,
+    "p50_ms": 4.8502,
+    "p95_ms": 5.5749,
+    "p99_ms": 7.487,
+    "max_ms": 34.713
+  },
+  "note": "Measured on development host (macOS); QNX 8.0 target numbers require qcc build on QNX target."
+}
