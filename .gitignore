@@ -20,6 +20,7 @@ node_modules/
 dashboard/dist/
 dashboard/.vite/
 .taste-skill/
+.vercel/
 
 # Environment & Secrets
 .env
