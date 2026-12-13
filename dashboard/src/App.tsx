@@ -164,17 +164,22 @@ export function App() {
   }, [refreshAll]);
 
   useEffect(() => {
+    if (api.isStaticSnapshot()) {
+      setWsConnected(false);
+      return;
+    }
     let ws: WebSocket | null = null;
     let timer: number | undefined;
     let closedByCleanup = false;
 
     const connect = () => {
+      if (api.isStaticSnapshot()) return;
       const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
       ws = new WebSocket(`${proto}//${window.location.host}/ws/stream`);
       ws.onopen = () => setWsConnected(true);
       ws.onclose = () => {
         setWsConnected(false);
-        if (!closedByCleanup) {
+        if (!closedByCleanup && !api.isStaticSnapshot()) {
           timer = window.setTimeout(connect, 2500);
         }
       };
@@ -191,7 +196,7 @@ export function App() {
       if (timer) window.clearTimeout(timer);
       if (ws) ws.close();
     };
-  }, [refreshAll, streamPaused]);
+  }, [refreshAll, streamPaused, loading]);
 
   const navigateTo = useCallback((id: PageId, replace = false) => {
     setPage(id);
@@ -458,13 +463,15 @@ export function App() {
             </button>
 
             <StatusBadge
-              tone={streamPaused ? "muted" : wsConnected ? "ok" : "warning"}
+              tone={api.isStaticSnapshot() ? "info" : streamPaused ? "muted" : wsConnected ? "ok" : "warning"}
               label={
-                streamPaused
-                  ? "Updates paused"
-                  : wsConnected
-                    ? "Stream connected"
-                    : "Reconnecting"
+                api.isStaticSnapshot()
+                  ? "QNX 8.0.0 snapshot"
+                  : streamPaused
+                    ? "Updates paused"
+                    : wsConnected
+                      ? "Stream connected"
+                      : "Reconnecting"
               }
             />
             {overview && (
